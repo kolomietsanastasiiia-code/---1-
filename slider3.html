@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Слайдер изображений</title>
+    <link href="sliderStyles3.css" rel="stylesheet">
+</head>
+<body>
+
+    <div class="sliderContainer">
+        <div class="imgArea">
+            <div class="imgFrame" id="imgFrame">
+                <img id="imgSlider" src="" alt="">
+            </div>
+        </div>
+
+        <div class="infoPanel">
+            <div class="counter">
+                <span id="currentIndex">1</span> из <span id="totalCount">5</span>
+            </div>
+            <div class="titleBadge">
+                Галерея моды
+            </div>
+        </div>
+
+        <div class="controls">
+            <button class="navPrev" id="prev" aria-label="Предыдущее изображение">
+                Назад
+            </button>
+            <button class="navNext" id="next" aria-label="Следующее изображение">
+                Вперед
+            </button>
+        </div>
+    </div>
+
+    <script>
+
+        const images = [
+            "https://i.pinimg.com/originals/03/d6/73/03d6735decb89a8970a7843af5a82fe5.jpg?nii=t",
+            "https://assets.vogue.com/photos/67ca121b79ac401b2e32a6e7/master/w_2560%2Cc_limit/00005-rick-owens-fall-2025-ready-to-wear-credit-brand.jpg",
+            "https://avatars.mds.yandex.net/i?id=ba41a67e4d35031eff96ac2ce56a23e8_l-5628812-images-thumbs&n=13",
+            "https://wwd.com/wp-content/uploads/2025/02/aknvas-f25-rtw-ctsy-03.jpg?resize=200",
+            "https://avatars.mds.yandex.net/i?id=cdc478a6acde1379f6904a2a0e142517_l-4507655-images-thumbs&n=13"
+        ];
+
+        let index = 0;
+        const total = images.length;
+
+        const img = document.getElementById('imgSlider');
+        const prev = document.getElementById('prev');
+        const next = document.getElementById('next');
+        const currentSpan = document.getElementById('currentIndex')
+        const totalSpan = document.getElementById('totalCount')
+
+        totalSpan.textContent = total;
+
+        function update() {
+            img.style.opacity = '0';
+            setTimeout(() => {
+                img.src = images[index];
+                currentSpan.textContent = index + 1;
+                img.style.opacity = '1';
+            }, 150)
+        }
+
+        function nextSlide() {
+            index = (index + 1) % total;
+            update()
+        }
+
+        function prevSlide() {
+            index = (index + 1) % total;
+            update()
+        }
+
+        prev.addEventListener('click', prevSlide);
+        next.addEventListener('click', nextSlide);
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') prevSlide();
+            if (e.key === 'ArrowRight') nextSlide();
+        });
+
+        img.src = images[0];
+        img.style.transition = 'opacity 0.2s';
+    </script>
+</body>
+</html>
